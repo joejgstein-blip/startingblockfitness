@@ -71,28 +71,28 @@
               <label for="f-who">I'm booking for</label>
               <select id="f-who" name="who">
                 <option>Myself</option>
-                <option>My child</option>
-                <option>A team</option>
-                <option>A school</option>
-                <option>A PT clinic</option>
-                <option>An older adult</option>
-                <option>A community / retirement home</option>
+                <option>My Child</option>
+                <option>My Team</option>
+                <option>My School</option>
+                <option>Community/Retirement Home</option>
+                <option>Other</option>
               </select>
             </p>
             <p class="field field-full">
               <label for="f-service">What do you need?</label>
               <select id="f-service" name="service">
-                <option>Force-plate testing — individual</option>
-                <option>Team / school testing day</option>
-                <option>Performance training</option>
-                <option>PT clinic testing (return-to-play)</option>
-                <option>Strength for older adults</option>
-                <option>Not sure yet — help me choose</option>
+                <option>Personal Training</option>
+                <option>Force Plate testing</option>
+                <option>Consultation</option>
               </select>
             </p>
             <p class="field field-full">
-              <label for="f-dates">Preferred dates / timing <span class="optional">(optional)</span></label>
-              <input id="f-dates" name="dates" type="text" placeholder="e.g. weekday afternoons, week of Dec 8">
+              <label for="f-start">When would you like to start?</label>
+              <select id="f-start" name="start">
+                <option>Today</option>
+                <option>Tomorrow</option>
+                <option>Next Monday</option>
+              </select>
             </p>
             <p class="field field-full">
               <label for="f-message">Anything else? <span class="optional">(optional)</span></label>
@@ -145,6 +145,19 @@
         }
         error.hidden = true;
         document.getElementById('f-replyto').value = email;
+        // Resolve "Today / Tomorrow / Next Monday" to an actual date
+        // so the email reads clearly whenever it's opened.
+        var startSelect = document.getElementById('f-start');
+        var label = startSelect.value;
+        var d = new Date();
+        if (label === 'Tomorrow') {
+          d.setDate(d.getDate() + 1);
+        } else if (label === 'Next Monday') {
+          var daysUntilMonday = ((8 - d.getDay()) % 7) || 7;
+          d.setDate(d.getDate() + daysUntilMonday);
+        }
+        var resolved = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        startSelect.options[startSelect.selectedIndex].value = label + ' (' + resolved + ')';
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending…';
       });

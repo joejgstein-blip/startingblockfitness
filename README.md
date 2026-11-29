@@ -12,6 +12,7 @@ Static site — no build step, no framework. Deployed on Vercel from this repo.
 - `sbf_logo.webp` — the real Starting Block Fitness badge (circular, “STARTING BLOCK FITNESS / EST. 2022”, black SBF monogram with barbell, deep-red B). Used as the header logo, hero badge, footer logo, and favicon on both pages. Do not replace it with a redrawn or AI-generated mark.
 - `admin.html` + `admin.css` + `admin.js` — admin-only force-plate report viewer (see below)
 - `book.html` — booking form. Static site, so it cannot send email itself: on submit it opens the visitor's email app with a prefilled message to `startingblockfitness@gmail.com` (name, email, phone, who it's for, service, dates, message). Fields: name + email required, the rest optional. The page says so plainly — nothing is sent until the visitor presses send in their own email app.
+- `testimonials.html` — all 7 testimonials from the "Testimonial Sheet" Google Doc (2 Parents, 5 Athletes), quoted verbatim with names as given. The homepage has a shorter section with 3 excerpts (Hampton, Charlotte N., Jamiy B.) linking to the full page. The trainer's name is Kevin (per the doc).
 
 ## Brand / palette
 

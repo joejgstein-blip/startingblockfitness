@@ -141,6 +141,12 @@ details p { margin: 10px 0 0; color: var(--muted); }
 .footer-logo { width: 56px; height: 56px; border-radius: 50%; display: block; flex: none; }
 .fine { color: var(--muted); font-size: 14px; }
 
+/* Testimonials */
+.quote { border-top: 3px solid var(--red); }
+.quote-text { font-size: 1.05rem; }
+.quote-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--black); margin-bottom: 0; }
+.quote-name::before { content: "— "; color: var(--red); }
+
 /* Booking form */
 .form { margin-top: 28px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }

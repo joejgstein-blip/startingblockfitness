@@ -141,6 +141,27 @@ details p { margin: 10px 0 0; color: var(--muted); }
 .footer-logo { width: 56px; height: 56px; border-radius: 50%; display: block; flex: none; }
 .fine { color: var(--muted); font-size: 14px; }
 
+/* Booking form */
+.form { margin-top: 28px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.field { margin: 0 0 18px; }
+.field-full { grid-column: 1 / -1; }
+.field label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; color: var(--black); }
+.field .optional { font-weight: 400; color: var(--muted); }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 11px 12px; font: inherit; font-size: 16px;
+  color: var(--ink); background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red);
+}
+.field textarea { resize: vertical; }
+.form-error { color: var(--red); font-weight: 700; }
+.form-note { color: var(--muted); font-size: 15px; margin-top: 12px; }
+.form-done { margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); }
+.form-done h2 { margin-top: 0; }
+
 @media (max-width: 820px) {
   .grid, .grid-2, .steps { grid-template-columns: 1fr; }
   .nav-toggle { display: inline-block; }

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book testing — Starting Block Fitness</title>
+  <meta name="description" content="Book a force-plate testing session with Starting Block Fitness. Fill in the short form and your email app will open with the request ready to send to startingblockfitness@gmail.com.">
+  <meta property="og:title" content="Book testing — Starting Block Fitness">
+  <meta property="og:description" content="A short form to book force-plate testing, team testing days, or performance training.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://startingblockfitness.com/book.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="sbf_logo.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Starting Block Fitness — home">
+        <img class="logo-img" src="sbf_logo.webp" alt="" width="44" height="44">
+        <span class="logo-text">Starting Block <span>Fitness</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#how-it-works">How it works</a></li>
+          <li><a href="index.html#who-its-for">Who it's for</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a class="btn btn-small" href="book.html">Book testing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container narrow">
+        <p class="eyebrow">Book testing</p>
+        <h1>Book a testing session</h1>
+        <p class="section-intro">Fill in the short form below. When you send it, your email app opens with the request already written — addressed to <a href="mailto:startingblockfitness@gmail.com">startingblockfitness@gmail.com</a>. Just press send. We reply with dates and next steps.</p>
+
+        <form id="booking-form" class="form" novalidate>
+          <div class="form-grid">
+            <p class="field">
+              <label for="f-name">Your name *</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </p>
+            <p class="field">
+              <label for="f-email">Email *</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </p>
+            <p class="field">
+              <label for="f-phone">Phone <span class="optional">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+            </p>
+            <p class="field">
+              <label for="f-who">I'm booking for</label>
+              <select id="f-who" name="who">
+                <option>Myself</option>
+                <option>My child</option>
+                <option>A team</option>
+                <option>A school</option>
+                <option>A PT clinic</option>
+                <option>An older adult</option>
+                <option>A community / retirement home</option>
+              </select>
+            </p>
+            <p class="field field-full">
+              <label for="f-service">What do you need?</label>
+              <select id="f-service" name="service">
+                <option>Force-plate testing — individual</option>
+                <option>Team / school testing day</option>
+                <option>Performance training</option>
+                <option>PT clinic testing (return-to-play)</option>
+                <option>Strength for older adults</option>
+                <option>Not sure yet — help me choose</option>
+              </select>
+            </p>
+            <p class="field field-full">
+              <label for="f-dates">Preferred dates / timing <span class="optional">(optional)</span></label>
+              <input id="f-dates" name="dates" type="text" placeholder="e.g. weekday afternoons, week of Dec 8">
+            </p>
+            <p class="field field-full">
+              <label for="f-message">Anything else? <span class="optional">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="4" placeholder="Team size, sport, injury history, questions — whatever helps."></textarea>
+            </p>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden>Please add your name and a valid email address.</p>
+          <button class="btn" type="submit">Send booking request</button>
+          <p class="form-note">No account, no spam list. This opens your email app — nothing is sent until you press send there.</p>
+        </form>
+
+        <div class="form-done" id="form-done" hidden>
+          <h2>Check your email app</h2>
+          <p>Your booking request should be open in your email, addressed to <strong>startingblockfitness@gmail.com</strong>. Press send there and we'll reply with dates and next steps.</p>
+          <p>If nothing opened, <a id="form-fallback" href="mailto:startingblockfitness@gmail.com?subject=Book%20a%20testing%20session%20—%20Starting%20Block%20Fitness">click here to write the email yourself</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="sbf_logo.webp" alt="Starting Block Fitness logo" width="56" height="56">
+        <p><strong>Starting Block Fitness</strong><br>Performance testing &amp; training<br><span class="fine">Est. 2022</span></p>
+      </div>
+      <p><a href="mailto:startingblockfitness@gmail.com">startingblockfitness@gmail.com</a><br><a href="https://startingblockfitness.com/">startingblockfitness.com</a></p>
+      <p class="fine">© 2026 Starting Block Fitness. All rights reserved. <a href="admin.html">Admin</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('booking-form');
+      var done = document.getElementById('form-done');
+      var error = document.getElementById('form-error');
+      var fallback = document.getElementById('form-fallback');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('f-name').value.trim();
+        var email = document.getElementById('f-email').value.trim();
+        var phone = document.getElementById('f-phone').value.trim();
+        var who = document.getElementById('f-who').value;
+        var service = document.getElementById('f-service').value;
+        var dates = document.getElementById('f-dates').value.trim();
+        var message = document.getElementById('f-message').value.trim();
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          error.hidden = false;
+          return;
+        }
+        error.hidden = true;
+        var lines = [
+          'Name: ' + name,
+          'Email: ' + email,
+          phone ? 'Phone: ' + phone : null,
+          'Booking for: ' + who,
+          'Service: ' + service,
+          dates ? 'Preferred dates: ' + dates : null,
+          message ? '' : null,
+          message ? message : null
+        ].filter(function (l) { return l !== null; });
+        var subject = 'Booking request — ' + service + ' — ' + name;
+        var href = 'mailto:startingblockfitness@gmail.com'
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(lines.join('\n'));
+        fallback.href = href;
+        window.location.href = href;
+        form.hidden = true;
+        done.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

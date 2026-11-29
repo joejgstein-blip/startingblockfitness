@@ -149,6 +149,7 @@ details p { margin: 10px 0 0; color: var(--muted); }
 
 /* Booking form */
 .form { margin-top: 28px; }
+.hp { display: none; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
 .field { margin: 0 0 18px; }
 .field-full { grid-column: 1 / -1; }

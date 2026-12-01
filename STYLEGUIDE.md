@@ -16,7 +16,7 @@ Plain, direct, coach's language. Write like the pitch does:
 
 1. No em dashes anywhere in site copy. Use a period, a comma, or parentheses instead.
 2. No "not this, that" constructions. Say what it is, not what it isn't. ("built on your numbers, not guesswork" becomes "built on your numbers.")
-3. No corny fragment pairs as headings or sentences. ("Two plates. One under each foot." becomes "One plate under each foot." "Three steps. No mystery." becomes "How it works, in three steps." "No guesswork. No generic programs." gets cut.)
+3. No corny fragment pairs as headings or sentences. ("Two plates. One under each foot." becomes "Measure your power." "Three steps. No mystery." becomes "How it works, in three steps." "No guesswork. No generic programs." gets cut.)
 4. Don't narrate normal function as a feature. If it's how things normally work, don't say it. ("No account needed", "no email app required". Cut.)
 5. Testimonials stay verbatim. Never rewrite a client's words.
 

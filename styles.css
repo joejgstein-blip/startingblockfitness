@@ -136,6 +136,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .acc-panel, .acc-icon::after { transition: none; }
 }
 
+.acc-more { margin: 0 0 20px; font-weight: 700; }
+
+/* How-it-works page: demo report figures and the metrics list. */
+.figure { margin: 28px 0; }
+.figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.figure figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 680px; }
+.measure-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+.measure-list li { color: var(--muted); }
+.measure-list li strong { display: block; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--black); line-height: 1.1; }
+
 /* Closing strip under the services accordion. */
 .services-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--black); color: #fff; border-radius: var(--radius); padding: 24px; margin-top: 20px; }
 .services-cta h3 { font-family: var(--font-display); font-size: 1.4rem; margin: 0 0 6px; color: #fff; }
@@ -207,6 +217,7 @@ details p { margin: 10px 0 0; color: var(--muted); }
   }
   .nav-menu.open { display: flex; }
   .footer-inner { grid-template-columns: 1fr; }
+  .measure-list { grid-template-columns: 1fr; }
   .services-cta { flex-direction: column; align-items: flex-start; }
   .section { padding: 48px 0; }
   .hero { padding: 56px 0 48px; }

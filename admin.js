@@ -1,14 +1,14 @@
-/* Starting Block Fitness — Admin force-plate report viewer.
+/* Starting Block Fitness: Admin force-plate report viewer.
  *
  * Client-side only: the CSV is parsed in the browser and never leaves
  * this page. No Google Sheet is produced.
  *
- * SECURITY — READ THIS:
+ * SECURITY: READ THIS:
  * ADMIN_PASSCODE below is a placeholder. The site owner must set it to a
  * real passcode before using this page. Even then, this is a client-side
  * gate on a static site: anyone who can read admin.js can read the
  * passcode, so it is OBSCURED, NOT SECURED. It keeps the page out of
- * casual view only. Real per-admin authentication needs a server —
+ * casual view only. Real per-admin authentication needs a server.
  * see README.md (Option A: Vercel serverless + Google OAuth allowlist).
  * Do not put real athlete data in this file and do not commit a full
  * athlete CSV to the repo.
@@ -27,22 +27,22 @@ var ADMIN_PASSCODE = 'kevinisablock';
   var EXERCISES = [
     { id: 'relative-power', label: 'Relative Power', subtitle: 'Force Plate Testing: Relative power (W/KG)', unit: 'W/kg', column: 'Peak Power / BM [W/kg]', decimals: 1, available: true },
     { id: 'explosiveness', label: 'Explosiveness', subtitle: 'Force Plate Testing: RSI-M Value', unit: 'm/s', column: 'RSI-modified [m/s]', decimals: 2, available: true },
-    { id: 'jump-height', label: 'Jump Height (in)', subtitle: 'Force Plate Testing: Jump Height in Inches', unit: 'in', column: 'Jump Height (Flight Time) in Inches [in]', decimals: 1, available: true, note: 'Uses Flight Time inches. Imp-Mom inches is the alternative column — confirm with the trainer.' },
+    { id: 'jump-height', label: 'Jump Height (in)', subtitle: 'Force Plate Testing: Jump Height in Inches', unit: 'in', column: 'Jump Height (Flight Time) in Inches [in]', decimals: 1, available: true, note: 'Uses Flight Time inches. Imp-Mom inches is the alternative column. Confirm with the trainer.' },
     { id: 'asymmetry', label: 'Asymmetry', subtitle: 'Force Plate Testing: Concentric Impulse', unit: '%', column: 'Concentric Impulse % (Asym) (%)', decimals: 1, available: true, asymmetry: true, note: 'Sign convention unconfirmed: “L” is read as negative, “R” as positive.' },
-    { id: 'squat-transition', label: 'Squat to Jump Transition', subtitle: 'Force Plate Testing: Eccentric Braking Impulse (n/s)', unit: 'n/s', column: null, decimals: 1, available: false, unavailableReason: 'Not available from this export — no Eccentric Braking Impulse column in the ForceDecks CSV.' },
-    { id: 'peak-force', label: 'Peak Force', subtitle: 'Force Plate Testing: Concentric Peak Force (n)', unit: 'N', column: null, decimals: 0, available: false, unavailableReason: 'Not available from this export — no peak-force-in-Newtons column in the ForceDecks CSV.' }
+    { id: 'squat-transition', label: 'Squat to Jump Transition', subtitle: 'Force Plate Testing: Eccentric Braking Impulse (n/s)', unit: 'n/s', column: null, decimals: 1, available: false, unavailableReason: 'Not available from this export. No Eccentric Braking Impulse column in the ForceDecks CSV.' },
+    { id: 'peak-force', label: 'Peak Force', subtitle: 'Force Plate Testing: Concentric Peak Force (n)', unit: 'N', column: null, decimals: 0, available: false, unavailableReason: 'Not available from this export. No peak-force-in-Newtons column in the ForceDecks CSV.' }
   ];
 
   /* Extra ForceDecks columns that are real scatter axes but are not
    * report exercises: Countermovement Depth, Bodyweight, Eccentric Peak
    * Velocity and Imp-Mom Jump Height. Stored in the dataset under
    * 's:<id>' so they never collide with exercise ids. Squat to Jump
-   * Transition and Peak Force stay excluded — no source columns. */
+   * Transition and Peak Force stay excluded. No source columns. */
   var SCATTER_METRICS = [
     { id: 'countermovement-depth', label: 'Countermovement Depth', unit: 'cm', column: 'Countermovement Depth [cm]', decimals: 1 },
     { id: 'bodyweight', label: 'Bodyweight', unit: 'kg', column: 'BW [KG]', decimals: 1 },
     { id: 'eccentric-peak-velocity', label: 'Eccentric Peak Velocity', unit: 'm/s', column: 'Eccentric Peak Velocity [m/s]', decimals: 2 },
-    { id: 'jump-height-imp-mom', label: 'Jump Height — Imp-Mom', unit: 'in', column: 'Jump Height (Imp-Mom) in Inches [in]', decimals: 1 }
+    { id: 'jump-height-imp-mom', label: 'Jump Height (Imp-Mom)', unit: 'in', column: 'Jump Height (Imp-Mom) in Inches [in]', decimals: 1 }
   ];
 
   /* Suggested pairs, labelled "X vs Y" (X first). */
@@ -129,7 +129,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
     return { first: parts.slice(0, -1).join(' '), last: parts[parts.length - 1] };
   }
 
-  /* "5.6 L" -> -5.6, "1.4 R" -> +1.4. Convention UNCONFIRMED — see header. */
+  /* "5.6 L" -> -5.6, "1.4 R" -> +1.4. Convention UNCONFIRMED. See header. */
   function parseAsymmetry(raw) {
     if (raw == null || raw === '') return null;
     var m = String(raw).trim().match(/^([\d.]+)\s*([LR])$/i);
@@ -207,7 +207,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
    * Only given-name, family-name, Category 1 (org) and Group 1 (team) are
    * kept. Date of birth, email, vald-id, weight/height and all other roster
    * columns are deliberately NOT read or stored. Roster data lives only in
-   * the browser session (in-memory) — never sent anywhere, never persisted.
+   * the browser session (in-memory). Never sent anywhere, never persisted.
    * Blank org/team become "Unassigned". Category 2 / Group 2 are almost
    * entirely blank in the 9/30 export and are not used. */
   var UNASSIGNED = 'Unassigned';
@@ -284,11 +284,11 @@ var ADMIN_PASSCODE = 'kevinisablock';
     });
   }
 
-  /* ---------- Analytics data (pure — testable in Node) ----------
+  /* ---------- Analytics data (pure, testable in Node) ----------
    * Same filtered report in, chart-ready data out. Trend values are the
    * table's per-date team averages; athlete-vs-team diffs are personal
    * average minus the (filtered) team average; ranking is by personal
-   * average, descending. DNT rows are excluded everywhere — averages are
+   * average, descending. DNT rows are excluded everywhere. Averages are
    * over athletes with a value only, never counting DNT as zero. */
   function buildAnalyticsData(report, maxOverlay) {
     var tested = report.rows.filter(function (r) { return !r.isDNT; });
@@ -315,7 +315,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
 
   /* One athlete's personal average for any scatter metric over a date
    * window: duplicate trials on the same date are averaged first, then
-   * the per-date means are averaged — the same rule as the table. */
+   * the per-date means are averaged. The same rule as the table. */
   function personalAvgForMetric(athlete, metricId, dates) {
     var key = metricStoreKey(metricId);
     var present = dates.map(function (d) {
@@ -325,11 +325,11 @@ var ADMIN_PASSCODE = 'kevinisablock';
     return present.length ? mean(present) : null;
   }
 
-  /* ---------- Scatterplot data (pure — testable in Node) ----------
+  /* ---------- Scatterplot data (pure, testable in Node) ----------
    * One point per athlete: personal average for X vs personal average
    * for Y over the same filtered date window, org/team and athlete
    * selection as the table. Athletes missing either metric (including
-   * DNT roster athletes) are excluded — never plotted as zero. Team
+   * DNT roster athletes) are excluded. Never plotted as zero. Team
    * means are the means of the plotted points only. */
   function buildScatterData(dataset, xId, yId, startISO, endISO, selectedNames, opts) {
     var xDef = scatterMetricDef(xId), yDef = scatterMetricDef(yId);
@@ -456,7 +456,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
     });
     var testedRows = rows.filter(function (r) { return !r.isDNT; });
     // Header Team Avg: mean of personal averages over the currently filtered
-    // set only (DNT rows excluded — they have no average).
+    // set only (DNT rows excluded. They have no average).
     var teamAvg = mean(testedRows.map(function (r) { return r.personalAvg; }));
     var teamAvgRow = testedRows.length ? computeAvgRow(testedRows, dates) : null;
     var perTeamRows = perTeam ? computePerTeamRows(testedRows, dates, roster) : [];
@@ -485,7 +485,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
   }
 
   function formatNum(v, decimals) {
-    if (v == null || isNaN(v)) return '—';
+    if (v == null || isNaN(v)) return '–';
     return v.toFixed(decimals);
   }
 
@@ -566,8 +566,8 @@ var ADMIN_PASSCODE = 'kevinisablock';
       var orgBits = Object.keys(r.orgCounts).sort().map(function (o) { return o + ' ' + r.orgCounts[o]; }).join(', ');
       el.textContent = 'Loaded: ' + r.fileName +
         (r.exportDate ? ' (export ' + r.exportDate + ')' : '') +
-        ' — ' + r.total + ' athletes. Orgs: ' + orgBits + '.' +
-        ' Last refreshed: ' + (state.rosterRefreshedAt || '—') + '.';
+        ', ' + r.total + ' athletes. Orgs: ' + orgBits + '.' +
+        ' Last refreshed: ' + (state.rosterRefreshedAt || 'not yet') + '.';
       if (state.dataset) {
         var m = matchRoster(state.dataset, r);
         if (m.unmatched.length) {
@@ -587,7 +587,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
     gateForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (ADMIN_PASSCODE === 'SET-YOUR-PASSCODE-HERE') {
-        $('gate-error').textContent = 'Passcode not set yet — set ADMIN_PASSCODE in admin.js first.';
+        $('gate-error').textContent = 'Passcode not set yet. Set ADMIN_PASSCODE in admin.js first.';
         $('gate-error').hidden = false;
         return;
       }
@@ -613,7 +613,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
     EXERCISES.forEach(function (ex) {
       var opt = document.createElement('option');
       opt.value = ex.id;
-      opt.textContent = ex.available ? ex.label + ' (' + ex.unit + ')' : ex.label + ' — not available from this export';
+      opt.textContent = ex.available ? ex.label + ' (' + ex.unit + ')' : ex.label + ' (not available from this export)';
       if (!ex.available) opt.disabled = true;
       exerciseSelect.appendChild(opt);
     });
@@ -736,7 +736,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
       }
       emptyState.hidden = true;
 
-      // What the filtered set covers — the header Team Avg reflects this set
+      // What the filtered set covers. The header Team Avg reflects this set
       // only (date window + exercise + org/team + selected athletes), never
       // the whole roster or the whole export.
       var scopeBits = [];
@@ -744,7 +744,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
         scopeBits.push(state.org || 'All orgs');
         scopeBits.push(state.team || 'All teams');
       }
-      var scopeLabel = scopeBits.length ? scopeBits.join(' — ') : 'All tested athletes';
+      var scopeLabel = scopeBits.length ? scopeBits.join(', ') : 'All tested athletes';
       $('report-title').textContent = ex.label;
       $('report-subtitle').textContent = ex.subtitle + '  •  Unit: ' + ex.unit;
       var startLabel = report.dates[0], endLabel = report.dates[report.dates.length - 1];
@@ -755,7 +755,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
         (report.dntCount ? ' (' + report.dntCount + ' DNT)' : '') + '  •  ' +
         report.dates.length + ' test date' + (report.dates.length === 1 ? '' : 's');
       $('report-teamavg').textContent = 'Team Avg: ' + formatNum(report.teamAvg, ex.decimals) + ' ' + ex.unit +
-        '  (average of personal averages — ' + scopeLabel + ', ' +
+        '  (average of personal averages, ' + scopeLabel + ', ' +
         report.testedCount + ' athlete' + (report.testedCount === 1 ? '' : 's') + ' with results)';
 
       var thead = $('report-thead');
@@ -789,16 +789,16 @@ var ADMIN_PASSCODE = 'kevinisablock';
         var tdDelta = document.createElement('td');
         tdDelta.className = 'num delta ' + deltaClass(report, r);
         if (ex.asymmetry) {
-          tdDelta.textContent = r.deltaPoints == null ? '—' : (r.deltaPoints > 0 ? '+' : '') + r.deltaPoints.toFixed(1) + ' pts';
+          tdDelta.textContent = r.deltaPoints == null ? '–' : (r.deltaPoints > 0 ? '+' : '') + r.deltaPoints.toFixed(1) + ' pts';
         } else {
-          tdDelta.textContent = r.delta == null ? '—' : (r.delta > 0 ? '+' : '') + r.delta.toFixed(1) + '%';
+          tdDelta.textContent = r.delta == null ? '–' : (r.delta > 0 ? '+' : '') + r.delta.toFixed(1) + '%';
         }
         tr.appendChild(tdDelta);
         tbody.appendChild(tr);
       });
 
       // Team-average rows (footer). Per-date means count only athletes with
-      // a value that date — DNT is never counted as zero. Included in print.
+      // a value that date. DNT is never counted as zero. Included in print.
       var tfoot = $('report-tfoot');
       tfoot.innerHTML = '';
       function avgRowCells(label, avg) {
@@ -809,14 +809,14 @@ var ADMIN_PASSCODE = 'kevinisablock';
         tr.appendChild(tdLabel);
         avg.values.forEach(function (v) {
           var td = document.createElement('td');
-          td.className = 'num'; td.textContent = v == null ? '—' : formatNum(v, ex.decimals);
+          td.className = 'num'; td.textContent = v == null ? '–' : formatNum(v, ex.decimals);
           tr.appendChild(td);
         });
         var tdOverall = document.createElement('td');
-        tdOverall.className = 'num'; tdOverall.textContent = avg.overall == null ? '—' : formatNum(avg.overall, ex.decimals);
+        tdOverall.className = 'num'; tdOverall.textContent = avg.overall == null ? '–' : formatNum(avg.overall, ex.decimals);
         tr.appendChild(tdOverall);
         var tdDelta = document.createElement('td');
-        tdDelta.className = 'num'; tdDelta.textContent = '—';
+        tdDelta.className = 'num'; tdDelta.textContent = '–';
         tr.appendChild(tdDelta);
         return tr;
       }
@@ -825,12 +825,12 @@ var ADMIN_PASSCODE = 'kevinisablock';
       }
       if (state.perTeamAvg && state.roster) {
         report.perTeamRows.forEach(function (pr) {
-          tfoot.appendChild(avgRowCells('Avg — ' + pr.team + ' (' + pr.n + ')', pr));
+          tfoot.appendChild(avgRowCells('Avg: ' + pr.team + ' (' + pr.n + ')', pr));
         });
       }
 
       $('report-notes').textContent = (ex.asymmetry
-        ? 'Asymmetry is shown as a signed %: “L” values are read as negative and “R” as positive — this sign convention is unconfirmed, confirm with the trainer before sharing. '
+        ? 'Asymmetry is shown as a signed %: “L” values are read as negative and “R” as positive. This sign convention is unconfirmed, confirm with the trainer before sharing. '
         : '') +
         (state.roster && report.dntCount
           ? 'DNT = athlete is on the roster for the selected org/team but did not test in the selected dates. '
@@ -843,7 +843,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
         '  •  ' + state.dataset.rowCount + ' CSV rows; ' + state.dataset.excluded.nonCmj + ' non-CMJ row(s) excluded.';
 
       // Show whichever view is active (table or analytics). Print follows
-      // the visible view — see the print stylesheet and body.show-analytics.
+      // the visible view. See the print stylesheet and body.show-analytics.
       if (state.view === 'analytics') {
         printArea.hidden = true;
         $('analytics-area').hidden = false;
@@ -882,7 +882,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
       return t;
     }
     function linePath(pts) {
-      // pts: [{x, y} | null] — break the line across nulls (DNT / no test).
+      // pts: [{x, y} | null]. Break the line across nulls (DNT / no test).
       var d = '', pen = false;
       pts.forEach(function (p) {
         if (!p) { pen = false; return; }
@@ -958,7 +958,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
         var note = document.createElement('span');
         note.className = 'note';
         note.textContent = 'Showing ' + data.trend.athletes.length + ' of ' + data.trend.overlayTotal +
-          ' athletes — narrow the athlete selection to compare specific athletes.';
+          ' athletes. Narrow the athlete selection to compare specific athletes.';
         legend.appendChild(note);
       }
     }
@@ -988,7 +988,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
         var cy = T + i * rowH + rowH / 2;
         svgText(svg, L - 8, cy + 4, r.first + ' ' + r.last, { 'text-anchor': 'end', 'font-size': 12, fill: '#1c1c1c' });
         svgEl('circle', { cx: x(r.personalAvg), cy: cy, r: 5, fill: '#700310' }, svg);
-        var diff = r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + r.diff.toFixed(ex.decimals);
+        var diff = r.diff == null ? '–' : (r.diff > 0 ? '+' : '') + r.diff.toFixed(ex.decimals);
         svgText(svg, W - R + 8, cy + 4, diff + ' ' + ex.unit, { 'font-size': 12, fill: r.diff != null && r.diff >= 0 ? '#137333' : '#7a271a', 'font-weight': 700 });
       });
       var cap = document.createElement('p');
@@ -1044,7 +1044,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
         if (data.yMissing) missing.push(data.y.label + ' (' + data.yMissing + ' athlete' + (data.yMissing === 1 ? '' : 's') + ' without a value)');
         container.innerHTML = '<p class="note">No athletes have values for both ' + data.x.label + ' and ' + data.y.label + ' in this window.' +
           (missing.length ? ' Missing: ' + missing.join('; ') + '.' : '') +
-          ' Countermovement Depth, Bodyweight, Eccentric Peak Velocity and Imp-Mom Jump Height are not in the de-identified sample data — upload the full ForceDecks export for those.</p>';
+          ' Countermovement Depth, Bodyweight, Eccentric Peak Velocity and Imp-Mom Jump Height are not in the de-identified sample data. Upload the full ForceDecks export for those.</p>';
         return;
       }
       var xs = data.points.map(function (p) { return p.x; });
@@ -1091,7 +1091,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
           fill: teamColor(p.team, teamList), stroke: '#fff', 'stroke-width': 1
         }, svg);
         var title = document.createElementNS(SVGNS, 'title');
-        title.textContent = p.first + ' ' + p.last + ' (' + p.team + ') — ' +
+        title.textContent = p.first + ' ' + p.last + ' (' + p.team + '): ' +
           data.x.label + ': ' + p.x.toFixed(data.x.decimals) + ' ' + data.x.unit + ', ' +
           data.y.label + ': ' + p.y.toFixed(data.y.decimals) + ' ' + data.y.unit;
         c.appendChild(title);
@@ -1109,22 +1109,22 @@ var ADMIN_PASSCODE = 'kevinisablock';
         legend.appendChild(s);
       });
       note.textContent = data.points.length + ' athlete' + (data.points.length === 1 ? '' : 's') + ' plotted' +
-        (scopeLabel ? ' — ' + scopeLabel : '') +
-        (data.excluded ? ' (' + data.excluded + ' excluded: no values for one or both metrics in this window — DNT is never plotted as zero).' : '.') +
+        (scopeLabel ? ', ' + scopeLabel : '') +
+        (data.excluded ? ' (' + data.excluded + ' excluded: no values for one or both metrics in this window. DNT is never plotted as zero).' : '.') +
         ' Dashed lines are the team averages of the plotted athletes: ' +
-        data.x.label + ' ' + (data.xMean == null ? '—' : data.xMean.toFixed(data.x.decimals) + ' ' + data.x.unit) + ', ' +
-        data.y.label + ' ' + (data.yMean == null ? '—' : data.yMean.toFixed(data.y.decimals) + ' ' + data.y.unit) + '.';
+        data.x.label + ' ' + (data.xMean == null ? '–' : data.xMean.toFixed(data.x.decimals) + ' ' + data.x.unit) + ', ' +
+        data.y.label + ' ' + (data.yMean == null ? '–' : data.yMean.toFixed(data.y.decimals) + ' ' + data.y.unit) + '.';
     }
 
     function renderAnalytics(report, ex, scopeLabel, startISO, endISO) {
       var data = buildAnalyticsData(report, 5);
-      $('analytics-title').textContent = 'Analytics — ' + ex.label;
+      $('analytics-title').textContent = 'Analytics: ' + ex.label;
       $('analytics-meta').textContent =
         ex.subtitle + '  •  Unit: ' + ex.unit + '  •  ' +
         'Testing dates: ' + formatDateShort(startISO) + ' – ' + formatDateShort(endISO) + '  •  ' +
         scopeLabel + '  •  ' + data.vsTeam.length + ' athlete' + (data.vsTeam.length === 1 ? '' : 's') + ' with results' +
         (report.dntCount ? ' (' + report.dntCount + ' DNT, not counted in averages)' : '') +
-        '  •  Team Avg: ' + (data.teamAvg == null ? '—' : data.teamAvg.toFixed(ex.decimals) + ' ' + ex.unit);
+        '  •  Team Avg: ' + (data.teamAvg == null ? '–' : data.teamAvg.toFixed(ex.decimals) + ' ' + ex.unit);
       $('analytics-source').textContent = 'Source: ' + state.dataset.fileName +
         (state.sample ? ' (de-identified sample data)' : '') +
         (state.roster ? '  •  Roster: ' + state.roster.fileName + ' (' + state.roster.total + ' athletes)' : '') +
@@ -1171,11 +1171,11 @@ var ADMIN_PASSCODE = 'kevinisablock';
       $('start-date').max = ds.dates[ds.dates.length - 1];
       $('end-date').min = ds.dates[0];
       $('end-date').max = ds.dates[ds.dates.length - 1];
-      $('file-status').textContent = 'Loaded: ' + ds.fileName + ' — ' + ds.rowCount + ' rows, ' +
+      $('file-status').textContent = 'Loaded: ' + ds.fileName + ', ' + ds.rowCount + ' rows, ' +
         Object.keys(ds.athletes).length + ' athletes, ' + ds.dates.length + ' test dates (' +
         formatDateShort(ds.dates[0]) + '–' + formatDateShort(ds.dates[ds.dates.length - 1]) + ').';
       $('data-summary').hidden = false;
-      $('data-summary').textContent = 'Data loaded. Pick an exercise and adjust the filters — the report updates automatically.';
+      $('data-summary').textContent = 'Data loaded. Pick an exercise and adjust the filters. The report updates automatically.';
       $('filters').hidden = false;
       $('clear-btn').disabled = false;
       refreshOrgTeamOptions();
@@ -1186,7 +1186,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
 
     /* ---------- Roster upload / refresh ----------
      * Replaces the in-memory roster and repopulates every filter. Roster
-     * data is never sent anywhere and never persisted — refresh simply
+     * data is never sent anywhere and never persisted. Refresh simply
      * loads a newer CSV file into the same in-memory slot. */
     function loadRoster(parsed, fileName) {
       var r = parseRoster(parsed, fileName);
@@ -1270,7 +1270,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
       $('clear-btn').disabled = true;
     });
 
-    // Roster wiring — refresh re-opens the file picker for a newer export.
+    // Roster wiring. Refresh re-opens the file picker for a newer export.
     $('roster-file-input').addEventListener('change', function (e) { loadRosterFile(e.target.files[0]); e.target.value = ''; });
     var rdz = $('roster-dropzone');
     ['dragenter', 'dragover'].forEach(function (ev) {

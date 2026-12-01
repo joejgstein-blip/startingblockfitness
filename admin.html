@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin — Force-Plate Reports | Starting Block Fitness</title>
+  <title>Admin | Force-Plate Reports | Starting Block Fitness</title>
   <meta name="description" content="Admin-only force-plate report viewer for Starting Block Fitness. Upload a Vald ForceDecks CSV, filter by date, exercise and athlete, and export a clean report to PDF.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 
   <header class="site-header no-print">
     <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="Starting Block Fitness — home">
+      <a class="logo" href="index.html" aria-label="Starting Block Fitness home">
         <img class="logo-img" src="sbf_logo.webp" alt="" width="44" height="44">
         <span class="logo-text">Starting Block <span>Fitness</span></span>
       </a>
@@ -47,14 +47,14 @@
         <p id="gate-error" class="form-error" role="alert" hidden>That passcode didn’t match. Try again.</p>
         <button class="btn" type="submit">Unlock reports</button>
       </form>
-      <p class="note">Security note: this is a client-side gate on a static site — it keeps the page out of casual view, but it is <strong>obscured, not secured</strong>. Real per-admin authentication needs a server (see README).</p>
+      <p class="note">Security note: this is a client-side gate on a static site. It keeps the page out of casual view, but it is <strong>obscured, not secured</strong>. Real per-admin authentication needs a server (see README).</p>
     </section>
 
     <!-- App (hidden until unlocked) -->
     <div id="app" hidden>
       <section class="admin-card no-print" aria-labelledby="upload-title">
         <h1 id="upload-title">Force-plate report viewer</h1>
-        <p>Upload a Vald ForceDecks CSV export. Everything is parsed in your browser — no file leaves this page.</p>
+        <p>Upload a Vald ForceDecks CSV export. Everything is parsed in your browser. No file leaves this page.</p>
 
         <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a ForceDecks CSV file">
           <p><strong>Drop a ForceDecks CSV here</strong><br>or</p>
@@ -67,14 +67,14 @@
           <button id="sample-btn" class="btn btn-ghost" type="button">Load sample September data</button>
           <button id="clear-btn" class="btn btn-ghost" type="button" disabled>Clear data</button>
         </div>
-        <p class="note">Sample data is a de-identified demo — 5 athletes labelled Demo A–E, values from the September export, names removed. Upload the real export for real reports.</p>
+        <p class="note">Sample data is a de-identified demo: 5 athletes labelled Demo A–E, values from the September export, names removed. Upload the real export for real reports.</p>
         <p id="data-summary" class="data-summary" hidden></p>
         <p id="upload-error" class="form-error" role="alert" hidden></p>
       </section>
 
       <section class="admin-card no-print" aria-labelledby="roster-title">
         <h2 id="roster-title">Athlete roster</h2>
-        <p>Upload the Vald athlete roster CSV to filter by org and team and to show athletes who did not test (DNT). Only names, org (Category 1) and team (Group 1) are used — the roster stays in your browser and is never sent anywhere.</p>
+        <p>Upload the Vald athlete roster CSV to filter by org and team and to show athletes who did not test (DNT). Only names, org (Category 1) and team (Group 1) are used. The roster stays in your browser and is never sent anywhere.</p>
 
         <div id="roster-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload an athlete roster CSV file">
           <p><strong>Drop a roster CSV here</strong><br>or</p>
@@ -87,7 +87,7 @@
           <button id="roster-refresh-btn" class="btn btn-ghost" type="button">Refresh roster</button>
           <button id="clear-roster-btn" class="btn btn-ghost" type="button" disabled>Clear roster</button>
         </div>
-        <p class="note">Refresh uploads a newer roster export — it replaces the roster in this browser session and repopulates the org, team and athlete filters. The roster is not saved on the site; upload it again next time you open this page.</p>
+        <p class="note">Refresh uploads a newer roster export. It replaces the roster in this browser session and repopulates the org, team and athlete filters. The roster is not saved on the site; upload it again next time you open this page.</p>
         <p id="roster-error" class="form-error" role="alert" hidden></p>
       </section>
 
@@ -95,7 +95,7 @@
         <h2 id="filters-title">Filters</h2>
         <div class="filters-grid">
           <div class="filter-group">
-            <label for="start-date">Testing dates — from</label>
+            <label for="start-date">Testing dates, from</label>
             <input id="start-date" type="date">
             <label for="end-date">to</label>
             <input id="end-date" type="date">
@@ -133,7 +133,7 @@
               <span id="athlete-count" class="note"></span>
             </div>
             <div id="athlete-list" class="athlete-list" role="group" aria-label="Athletes"></div>
-            <p class="note">Athletes marked “(no tests)” are on the roster but have no results in the loaded export. Use the checklist to build any group you want — select the athletes, print, then change the selection for the next group.</p>
+            <p class="note">Athletes marked “(no tests)” are on the roster but have no results in the loaded export. Use the checklist to build any group you want. Select the athletes, print, then change the selection for the next group.</p>
           </div>
         </div>
 
@@ -144,14 +144,14 @@
 
         <div class="admin-actions">
           <button id="print-btn" class="btn" type="button">Export to PDF</button>
-          <p class="note print-hint">Export uses your browser’s print dialog — choose “Save as PDF”. The PDF shows whichever view is active (table or analytics): title, exercise, dates, team average and the report.</p>
+          <p class="note print-hint">Export uses your browser’s print dialog. Choose “Save as PDF”. The PDF shows whichever view is active (table or analytics): title, exercise, dates, team average and the report.</p>
         </div>
       </section>
 
       <!-- Printable report -->
       <section id="print-area" aria-labelledby="report-title" hidden>
         <div class="report-head">
-          <p class="report-brand">Starting Block Fitness — Force-Plate Testing</p>
+          <p class="report-brand">Starting Block Fitness | Force-Plate Testing</p>
           <h2 id="report-title">Relative Power</h2>
           <p id="report-subtitle" class="report-subtitle"></p>
           <p id="report-meta" class="report-meta"></p>
@@ -174,7 +174,7 @@
       <!-- Analytics view (same data and filters as the table) -->
       <section id="analytics-area" aria-labelledby="analytics-title" hidden>
         <div class="report-head">
-          <p class="report-brand">Starting Block Fitness — Force-Plate Testing</p>
+          <p class="report-brand">Starting Block Fitness | Force-Plate Testing</p>
           <h2 id="analytics-title">Analytics</h2>
           <p id="analytics-meta" class="report-meta"></p>
         </div>
@@ -215,7 +215,7 @@
         </div>
 
         <div class="report-foot">
-          <p class="report-footnote">All charts use the same filtered dates, exercise, org/team and athletes as the table. Averages count only athletes with a value on that date — DNT is never counted as zero. Delta = (most recent − first) ÷ first × 100, within the selected dates. Duplicate trials on the same date are averaged.</p>
+          <p class="report-footnote">All charts use the same filtered dates, exercise, org/team and athletes as the table. Averages count only athletes with a value on that date. DNT is never counted as zero. Delta = (most recent − first) ÷ first × 100, within the selected dates. Duplicate trials on the same date are averaged.</p>
           <p class="report-footnote" id="analytics-source"></p>
         </div>
       </section>
@@ -231,7 +231,7 @@
         <p><strong>Starting Block Fitness</strong><br>Performance testing &amp; training<br><span class="fine">Est. 2022</span></p>
       </div>
       <p><a href="index.html">Back to site</a></p>
-      <p class="fine">Admin page — not indexed. Files are processed locally in your browser.</p>
+      <p class="fine">Admin page. Not indexed. Files are processed locally in your browser.</p>
     </div>
   </footer>
 

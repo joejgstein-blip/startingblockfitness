@@ -1,4 +1,4 @@
-// Mobile nav toggle — no tracking, no dependencies.
+// Mobile nav toggle. No tracking, no dependencies.
 document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.getElementById('nav-menu');
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// Services accordion — one open at a time; <button> handles keyboard use.
+// Services accordion. One open at a time; <button> handles keyboard use.
 document.addEventListener('DOMContentLoaded', function () {
   var items = document.querySelectorAll('.acc-item');
   if (!items.length) return;

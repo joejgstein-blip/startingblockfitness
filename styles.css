@@ -1,8 +1,8 @@
-/* Starting Block Fitness — brand styles.
+/* Starting Block Fitness: brand styles.
  *
  * Palette is taken from the real logo (sbf_logo.webp):
  *   black #000000, white #FFFFFF, deep red #700310.
- * Red is an accent only — buttons, rules, eyebrows — never a large
+ * Red is an accent only: buttons, rules, eyebrows. Never a large
  * field of colour. Warm neutral greys keep text and hairlines off the
  * old cool navy/teal scheme entirely.
  */
@@ -114,7 +114,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .card-cta h3 { color: #fff; }
 .card-cta p { color: #d9d9d9; }
 
-/* Services accordion — horizontal headings, tap to expand. */
+/* Services accordion. Horizontal headings, tap to expand. */
 .accordion { border-top: 1px solid var(--line); margin-top: 28px; }
 .acc-item { border-bottom: 1px solid var(--line); }
 .acc-item h3 { margin: 0; }
@@ -183,7 +183,7 @@ details p { margin: 10px 0 0; color: var(--muted); }
 .quote { border-top: 3px solid var(--red); }
 .quote-text { font-size: 1.05rem; }
 .quote-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--black); margin-bottom: 0; }
-.quote-name::before { content: "— "; color: var(--red); }
+.quote-name::before { content: "– "; color: var(--red); }
 
 /* Booking form */
 .form { margin-top: 28px; }

@@ -1,4 +1,4 @@
-/* Admin report viewer — extends styles.css tokens. */
+/* Admin report viewer. Extends styles.css tokens. */
 
 .admin-badge {
   display: inline-block; background: var(--black); color: #fff;

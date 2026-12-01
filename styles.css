@@ -114,6 +114,34 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .card-cta h3 { color: #fff; }
 .card-cta p { color: #d9d9d9; }
 
+/* Services accordion — horizontal headings, tap to expand. */
+.accordion { border-top: 1px solid var(--line); margin-top: 28px; }
+.acc-item { border-bottom: 1px solid var(--line); }
+.acc-item h3 { margin: 0; }
+.acc-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; background: none; border: 0; cursor: pointer; text-align: left; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.acc-btn:hover { color: var(--red); }
+.acc-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.acc-icon { flex: none; width: 28px; height: 28px; position: relative; }
+.acc-icon::before, .acc-icon::after { content: ""; position: absolute; background: var(--ink); top: 50%; left: 50%; }
+.acc-icon::before { width: 16px; height: 2px; transform: translate(-50%, -50%); }
+.acc-icon::after { width: 2px; height: 16px; transform: translate(-50%, -50%); transition: transform .2s ease; }
+.acc-item.open .acc-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+.acc-item.open .acc-icon::before { background: var(--red); }
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+.acc-item.open .acc-panel { grid-template-rows: 1fr; }
+.acc-panel-inner { overflow: hidden; min-height: 0; }
+.acc-panel-inner p { margin: 0; color: var(--muted); max-width: 640px; }
+.acc-panel-inner ul { margin: 12px 0 20px; padding-left: 18px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .acc-panel, .acc-icon::after { transition: none; }
+}
+
+/* Closing strip under the services accordion. */
+.services-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--black); color: #fff; border-radius: var(--radius); padding: 24px; margin-top: 20px; }
+.services-cta h3 { font-family: var(--font-display); font-size: 1.4rem; margin: 0 0 6px; color: #fff; }
+.services-cta p { margin: 0; color: #d9d9d9; max-width: 640px; }
+.services-cta .btn { flex: none; }
+
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; margin: 28px 0 0; padding: 0; }
 .steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .step-num {
@@ -179,6 +207,7 @@ details p { margin: 10px 0 0; color: var(--muted); }
   }
   .nav-menu.open { display: flex; }
   .footer-inner { grid-template-columns: 1fr; }
+  .services-cta { flex-direction: column; align-items: flex-start; }
   .section { padding: 48px 0; }
   .hero { padding: 56px 0 48px; }
 }

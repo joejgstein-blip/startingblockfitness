@@ -16,3 +16,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// Services accordion — one open at a time; <button> handles keyboard use.
+document.addEventListener('DOMContentLoaded', function () {
+  var items = document.querySelectorAll('.acc-item');
+  if (!items.length) return;
+
+  items.forEach(function (item) {
+    var btn = item.querySelector('.acc-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('open');
+      items.forEach(function (other) {
+        other.classList.remove('open');
+        other.querySelector('.acc-btn').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+});

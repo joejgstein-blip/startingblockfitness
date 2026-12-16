@@ -72,9 +72,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .btn-ghost { background: transparent; color: var(--black) !important; border-color: var(--black); }
 .btn-ghost:hover { background: var(--black); color: #fff !important; }
 .btn-small { padding: 8px 14px; }
-/* Book a Meeting buttons: teal #19d2b3 per Joe (2026-12-15), black text for contrast. */
-.btn-book { background: #19d2b3; border-color: #19d2b3; color: #000 !important; }
-.btn-book:hover { background: #15b398; border-color: #15b398; }
+/* Book a Meeting buttons: teal #15a38b per Joe (2026-12-15), black text for contrast. */
+.btn-book { background: #15a38b; border-color: #15a38b; color: #000 !important; }
+.btn-book:hover { background: #128b76; border-color: #128b76; }
 
 .hero { background: var(--black); color: #fff; padding: 64px 0 64px; }
 .hero h1 { color: #fff; }

@@ -2,10 +2,9 @@
  *
  * Palette is taken from the real logo (SBF monogram, Dec 2026):
  *   black #000000, white #FFFFFF, red #d21929.
- * Red is the brand accent: logo, links, quotes, admin buttons.
- * Teal #107a68 is the secondary accent (Joe, 2026-12-15), kept to
- * roughly 15%: Book a Meeting buttons, section eyebrows and rules,
- * step numbers. Neither colour is ever a large field.
+ * Red is the brand accent: logo, links, quotes, eyebrows, rules.
+ * Teal #107a68 is used for the Book a Meeting buttons only
+ * (Joe, 2026-12-15). Neither colour is ever a large field.
  * Warm neutral greys keep text and hairlines quiet.
  */
 :root {
@@ -90,11 +89,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .hero .btn-ghost:hover { background: #fff; color: var(--black) !important; }
 .eyebrow {
   text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 800;
-  color: var(--teal); margin: 0 0 10px;
+  color: var(--red); margin: 0 0 10px;
 }
 .eyebrow::before {
   content: ""; display: block; width: 32px; height: 3px;
-  background: var(--teal); margin-bottom: 12px;
+  background: var(--red); margin-bottom: 12px;
 }
 .hero .eyebrow { color: #fff; }
 
@@ -133,7 +132,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .acc-icon::before { width: 16px; height: 2px; transform: translate(-50%, -50%); }
 .acc-icon::after { width: 2px; height: 16px; transform: translate(-50%, -50%); transition: transform .2s ease; }
 .acc-item.open .acc-icon::after { transform: translate(-50%, -50%) scaleY(0); }
-.acc-item.open .acc-icon::before { background: var(--teal); }
+.acc-item.open .acc-icon::before { background: var(--red); }
 .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
 .acc-item.open .acc-panel { grid-template-rows: 1fr; }
 .acc-panel-inner { overflow: hidden; min-height: 0; }
@@ -164,7 +163,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .step-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; border-radius: 8px;
-  background: var(--teal); color: #fff; font-weight: 800; margin-bottom: 12px;
+  background: var(--black); color: #fff; font-weight: 800; margin-bottom: 12px;
 }
 .note { color: var(--muted); font-size: 15px; }
 
@@ -187,10 +186,10 @@ details p { margin: 10px 0 0; color: var(--muted); }
 .fine { color: var(--muted); font-size: 14px; }
 
 /* Testimonials */
-.quote { border-top: 3px solid var(--teal); }
+.quote { border-top: 3px solid var(--red); }
 .quote-text { font-size: 1.05rem; }
 .quote-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--black); margin-bottom: 0; }
-.quote-name::before { content: "– "; color: var(--teal); }
+.quote-name::before { content: "– "; color: var(--red); }
 
 /* Booking form */
 .form { margin-top: 28px; }

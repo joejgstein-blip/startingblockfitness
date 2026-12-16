@@ -133,7 +133,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .acc-icon::before { width: 16px; height: 2px; transform: translate(-50%, -50%); }
 .acc-icon::after { width: 2px; height: 16px; transform: translate(-50%, -50%); transition: transform .2s ease; }
 .acc-item.open .acc-icon::after { transform: translate(-50%, -50%) scaleY(0); }
-.acc-item.open .acc-icon::before { background: var(--red); }
+.acc-item.open .acc-icon::before { background: var(--teal); }
 .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
 .acc-item.open .acc-panel { grid-template-rows: 1fr; }
 .acc-panel-inner { overflow: hidden; min-height: 0; }
@@ -187,10 +187,10 @@ details p { margin: 10px 0 0; color: var(--muted); }
 .fine { color: var(--muted); font-size: 14px; }
 
 /* Testimonials */
-.quote { border-top: 3px solid var(--red); }
+.quote { border-top: 3px solid var(--teal); }
 .quote-text { font-size: 1.05rem; }
 .quote-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--black); margin-bottom: 0; }
-.quote-name::before { content: "– "; color: var(--red); }
+.quote-name::before { content: "– "; color: var(--teal); }
 
 /* Booking form */
 .form { margin-top: 28px; }

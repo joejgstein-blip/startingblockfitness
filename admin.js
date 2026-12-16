@@ -858,10 +858,10 @@ var ADMIN_PASSCODE = 'kevinisablock';
 
     /* ---------- Analytics view (inline SVG, no chart library) ---------- */
     var SVGNS = 'http://www.w3.org/2000/svg';
-    var ATHLETE_COLORS = ['#700310', '#b7791f', '#5b5b5b', '#2b6cb0', '#757575'];
+    var ATHLETE_COLORS = ['#d21929', '#b7791f', '#5b5b5b', '#2b6cb0', '#757575'];
     /* Distinct colours per roster team on the scatterplot; athletes with
      * no roster team get a neutral grey. */
-    var TEAM_COLORS = ['#700310', '#2b6cb0', '#b7791f', '#5b5b5b', '#c2410c', '#276749', '#975a16', '#4a4a4a'];
+    var TEAM_COLORS = ['#d21929', '#2b6cb0', '#b7791f', '#5b5b5b', '#c2410c', '#276749', '#975a16', '#4a4a4a'];
     var TEAM_UNASSIGNED_COLOR = '#8a8a8a';
 
     function teamColor(team, teamList) {
@@ -987,7 +987,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
       rows.forEach(function (r, i) {
         var cy = T + i * rowH + rowH / 2;
         svgText(svg, L - 8, cy + 4, r.first + ' ' + r.last, { 'text-anchor': 'end', 'font-size': 12, fill: '#1c1c1c' });
-        svgEl('circle', { cx: x(r.personalAvg), cy: cy, r: 5, fill: '#700310' }, svg);
+        svgEl('circle', { cx: x(r.personalAvg), cy: cy, r: 5, fill: '#d21929' }, svg);
         var diff = r.diff == null ? '–' : (r.diff > 0 ? '+' : '') + r.diff.toFixed(ex.decimals);
         svgText(svg, W - R + 8, cy + 4, diff + ' ' + ex.unit, { 'font-size': 12, fill: r.diff != null && r.diff >= 0 ? '#137333' : '#7a271a', 'font-weight': 700 });
       });
@@ -1018,7 +1018,7 @@ var ADMIN_PASSCODE = 'kevinisablock';
       rows.forEach(function (r, i) {
         var y0 = T + i * rowH + 4;
         svgText(svg, L - 8, y0 + 11, r.first + ' ' + r.last, { 'text-anchor': 'end', 'font-size': 12, fill: '#1c1c1c' });
-        svgEl('rect', { x: L, y: y0, width: Math.max(1, x(r.personalAvg) - L), height: 14, fill: '#700310', rx: 2 }, svg);
+        svgEl('rect', { x: L, y: y0, width: Math.max(1, x(r.personalAvg) - L), height: 14, fill: '#d21929', rx: 2 }, svg);
         svgText(svg, x(r.personalAvg) + 6, y0 + 11, r.personalAvg.toFixed(ex.decimals), { 'font-size': 12, fill: '#1c1c1c' });
       });
       var cap = document.createElement('p');

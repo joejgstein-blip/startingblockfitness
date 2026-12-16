@@ -2,9 +2,11 @@
  *
  * Palette is taken from the real logo (SBF monogram, Dec 2026):
  *   black #000000, white #FFFFFF, red #d21929.
- * Red is an accent only: buttons, rules, eyebrows. Never a large
- * field of colour. Warm neutral greys keep text and hairlines off the
- * old cool navy/teal scheme entirely.
+ * Red is the brand accent: logo, links, quotes, admin buttons.
+ * Teal #107a68 is the secondary accent (Joe, 2026-12-15), kept to
+ * roughly 15%: Book a Meeting buttons, section eyebrows and rules,
+ * step numbers. Neither colour is ever a large field.
+ * Warm neutral greys keep text and hairlines quiet.
  */
 :root {
   --black: #000000;
@@ -12,6 +14,8 @@
   --red: #d21929;
   --red-dark: #ad1421;
   --red-tint: #fdebec;
+  --teal: #107a68;
+  --teal-dark: #0e6858;
   --muted: #5c5c5c;
   --line: #e5e5e5;
   --bg: #ffffff;
@@ -72,9 +76,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .btn-ghost { background: transparent; color: var(--black) !important; border-color: var(--black); }
 .btn-ghost:hover { background: var(--black); color: #fff !important; }
 .btn-small { padding: 8px 14px; }
-/* Book a Meeting buttons: teal #107a68 per Joe (2026-12-15), white text. */
-.btn-book { background: #107a68; border-color: #107a68; color: #fff !important; }
-.btn-book:hover { background: #0e6858; border-color: #0e6858; }
+/* Book a Meeting buttons: teal, white text. */
+.btn-book { background: var(--teal); border-color: var(--teal); color: #fff !important; }
+.btn-book:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
 
 .hero { background: var(--black); color: #fff; padding: 64px 0 64px; }
 .hero h1 { color: #fff; }
@@ -86,11 +90,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .hero .btn-ghost:hover { background: #fff; color: var(--black) !important; }
 .eyebrow {
   text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 800;
-  color: var(--red); margin: 0 0 10px;
+  color: var(--teal); margin: 0 0 10px;
 }
 .eyebrow::before {
   content: ""; display: block; width: 32px; height: 3px;
-  background: var(--red); margin-bottom: 12px;
+  background: var(--teal); margin-bottom: 12px;
 }
 .hero .eyebrow { color: #fff; }
 
@@ -160,7 +164,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .step-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; border-radius: 8px;
-  background: var(--black); color: #fff; font-weight: 800; margin-bottom: 12px;
+  background: var(--teal); color: #fff; font-weight: 800; margin-bottom: 12px;
 }
 .note { color: var(--muted); font-size: 15px; }
 

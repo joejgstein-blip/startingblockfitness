@@ -22,7 +22,8 @@ Colours come from the logo — nothing else:
 
 - Black `#000000` — headings, hero and CTA backgrounds, team-average chart lines
 - White `#FFFFFF` — page background, text on black
-- Red `#d21929` — accent only: primary buttons, eyebrows, rules, links, focus states. Hover shade `#ad1421`. Never a large red field.
+- Red `#d21929` — brand accent: logo, links, testimonial quote borders, admin buttons, focus states. Hover shade `#ad1421`. Never a large red field.
+- Teal `#107a68` — secondary accent (Joe, 2026-12-15), kept to roughly 15%: Book a Meeting buttons, section eyebrows and rules, step numbers. Hover shade `#0e6858`.
 - Warm neutrals — body text `#1c1c1c`, secondary text `#5c5c5c`, hairlines `#e5e5e5`, alt-section background `#f6f5f3`
 - Radius `8px`; flat cards with thin borders, no heavy shadows, no gradients
 - Type: headings and logo wordmark in Barlow Condensed (Google Fonts, weights 600/700, fallback Arial Narrow), body in system sans. Headings are larger than usual to suit the condensed face.

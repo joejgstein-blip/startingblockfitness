@@ -1,7 +1,7 @@
 /* Starting Block Fitness: brand styles.
  *
- * Palette is taken from the real logo (sbf_logo.webp):
- *   black #000000, white #FFFFFF, deep red #700310.
+ * Palette is taken from the real logo (SBF monogram, Dec 2026):
+ *   black #000000, white #FFFFFF, red #d21929.
  * Red is an accent only: buttons, rules, eyebrows. Never a large
  * field of colour. Warm neutral greys keep text and hairlines off the
  * old cool navy/teal scheme entirely.
@@ -9,9 +9,9 @@
 :root {
   --black: #000000;
   --ink: #1c1c1c;
-  --red: #700310;
-  --red-dark: #57020c;
-  --red-tint: #fbeaea;
+  --red: #d21929;
+  --red-dark: #ad1421;
+  --red-tint: #fdebec;
   --muted: #5c5c5c;
   --line: #e5e5e5;
   --bg: #ffffff;
@@ -55,7 +55,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--black); font-weight: 800; }
-.logo-img { width: 44px; height: 44px; border-radius: 50%; display: block; flex: none; }
+.logo-img { height: 40px; width: auto; display: block; flex: none; }
 .logo-text { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
 .logo-text span { color: var(--red); }
 .nav-menu { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
@@ -78,7 +78,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .hero .lede { font-size: 1.15rem; color: #d9d9d9; max-width: 640px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 12px; }
 .hero-note { color: #b8b8b8; font-size: 15px; margin: 0; }
-.hero-logo { width: 72px; height: 72px; border-radius: 50%; display: block; margin-bottom: 20px; }
+.hero-logo { width: min(340px, 80vw); height: auto; display: block; margin-bottom: 24px; }
 .hero .btn-ghost { color: #fff !important; border-color: #fff; }
 .hero .btn-ghost:hover { background: #fff; color: var(--black) !important; }
 .eyebrow {
@@ -176,7 +176,7 @@ details p { margin: 10px 0 0; color: var(--muted); }
 .footer-inner > .fine { grid-column: 1 / -1; }
 .footer-brand { display: flex; gap: 14px; align-items: flex-start; }
 .footer-brand p { margin: 0; }
-.footer-logo { width: 56px; height: 56px; border-radius: 50%; display: block; flex: none; }
+.footer-logo { height: 48px; width: auto; display: block; flex: none; }
 .fine { color: var(--muted); font-size: 14px; }
 
 /* Testimonials */

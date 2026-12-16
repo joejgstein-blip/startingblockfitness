@@ -28,7 +28,7 @@
   padding: 28px 20px; text-align: center; background: var(--bg-alt);
   margin: 16px 0;
 }
-.dropzone.drag-over { border-color: var(--red); background: #fbeaea; }
+.dropzone.drag-over { border-color: var(--red); background: #fdebec; }
 .admin-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
 .data-summary { font-weight: 700; color: var(--black); margin-top: 14px; }
 

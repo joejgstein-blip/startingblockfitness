@@ -9,7 +9,7 @@ Static site — no build step, no framework. Deployed on Vercel from this repo.
 - `index.html` — homepage: services, how testing works, who it's for, about, FAQ, contact
 - `styles.css` — all styling, responsive
 - `script.js` — mobile nav toggle only
-- `sbf_logo.webp` — the real Starting Block Fitness badge (circular, “STARTING BLOCK FITNESS / EST. 2022”, black SBF monogram with barbell, deep-red B). Used as the header logo, hero badge, footer logo, and favicon on both pages. Do not replace it with a redrawn or AI-generated mark.
+- Logo — the SBF monogram with barbell (Dec 2026; replaced the old circular badge, `sbf_logo.webp`, which stays in the repo unused). Joe supplied it white-on-black; the red is corrected to `#d21929`. Variants are embedded as data-URI WebP so no binary files need pushing: black-letter monogram in the header and footer (white background), white-letter full lockup in the homepage hero (black background), monogram on black as the favicon. Do not replace it with a redrawn or AI-generated mark.
 - `admin.html` + `admin.css` + `admin.js` — admin-only force-plate report viewer (see below)
 - `book.html` — booking form. Sends directly to `startingblockfitness@gmail.com` via FormSubmit (https://formsubmit.co) — a free form backend, no account: the form POSTs to FormSubmit, which emails the submission and redirects back to `book.html?sent=1`, where a success panel shows. Fields: name + email required, the rest optional. Kept deliberately short (per Kevin/Block's feedback 2026-11-28): who it's for (Myself / My Child / My Team / My School / Community-Retirement Home / Other), service (Personal Training / Force Plate testing / Consultation — 3 options only), and "When would you like to start?" (free-text field with examples in the placeholder — the Today/Tomorrow/Next Monday dropdown was tried and dropped 2026-11-28). `_replyto` is set from the visitor's email so replies go to them. Spam: honeypot field + `_captcha=false` (no challenge page). One-time setup: the first submission triggers an activation email to `startingblockfitness@gmail.com` — someone with access to that inbox must click the activation link once, or submissions will not deliver. If FormSubmit ever stops working, the fallback is the mailto link on the page.
 - `testimonials.html` — all 7 testimonials from the "Testimonial Sheet" Google Doc (2 Parents, 5 Athletes), quoted verbatim with names as given. The homepage has a shorter section with 3 excerpts (Hampton, Charlotte N., Jamiy B.) linking to the full page. The trainer's name is Kevin (per the doc).
@@ -18,11 +18,11 @@ Static site — no build step, no framework. Deployed on Vercel from this repo.
 
 ## Brand / palette
 
-Colours are sampled from `sbf_logo.webp` — nothing else:
+Colours come from the logo — nothing else:
 
 - Black `#000000` — headings, hero and CTA backgrounds, team-average chart lines
 - White `#FFFFFF` — page background, text on black
-- Deep red `#700310` — accent only: primary buttons, eyebrows, rules, links, focus states. Hover shade `#57020c`. Never a large red field.
+- Red `#d21929` — accent only: primary buttons, eyebrows, rules, links, focus states. Hover shade `#ad1421`. Never a large red field.
 - Warm neutrals — body text `#1c1c1c`, secondary text `#5c5c5c`, hairlines `#e5e5e5`, alt-section background `#f6f5f3`
 - Radius `8px`; flat cards with thin borders, no heavy shadows, no gradients
 - Type: headings and logo wordmark in Barlow Condensed (Google Fonts, weights 600/700, fallback Arial Narrow), body in system sans. Headings are larger than usual to suit the condensed face.
